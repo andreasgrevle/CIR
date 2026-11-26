@@ -1,0 +1,18 @@
+# environment and build output
+.pixi/
+ros2_ws/build/
+ros2_ws/install/
+ros2_ws/log/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# study data stays local: it is about real passers-by
+data/
+
+# model weights downloaded by Ultralytics on first run
+*.pt
+
+.DS_Store
+.vscode/
+.idea/

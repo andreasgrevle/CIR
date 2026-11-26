@@ -1,0 +1,69 @@
+# Node parameters. Do not put source, model_path, out_dir, policy, note or show_window here:
+# the launch file sets those from launch arguments, and a node-specific entry in
+# this file would silently override them (ROS 2 gives node names priority over /**).
+#
+# Shared parameters for all nodes. Thresholds come from the study design:
+# 1.5 m engagement zone (Hall's social distance), 10 s response window, 2 s dwell.
+/**:
+  ros__parameters:
+    zone_radius: 1.5
+
+camera:
+  ros__parameters:
+    width: 1280
+    height: 720
+    fps: 15.0
+
+perception:
+  ros__parameters:
+    model: "yolo11n-pose.pt"
+    device: ""           # "" auto; "mps" on Apple Silicon if auto picks cpu
+    imgsz: 640
+    det_conf: 0.4
+    kp_conf: 0.5
+    hfov_deg: 70.0       # calibrate: see README, "Distance calibration"
+    publish_debug: true
+
+engagement:
+  ros__parameters:
+    window_s: 1.5
+    stale_s: 1.0
+    rule.bias: -3.0
+    rule.facing: 2.5
+    rule.approach: 2.0
+    rule.slowing: 1.0
+    rule.near: 1.5
+    rule.max_range: 4.0
+
+policy:
+  ros__parameters:
+    max_greet_distance: 3.5
+    min_track_time: 0.5
+    threshold: 0.6
+    confirm_updates: 3
+    cooldown_s: 3.0
+
+face:
+  ros__parameters:
+    fullscreen: false
+    greeting_text: "¡Hola!"
+    speak: true
+    voice: "Monica"      # macOS Spanish (Spain); `say -v '?'` lists voices
+    mirror_gaze: true
+
+logger:
+  ros__parameters:
+    state_rate_hz: 5.0
+    outcome.zone_radius: 1.5
+    outcome.dwell_s: 2.0
+    outcome.approach_m: 0.5
+    outcome.response_window: 10.0
+    outcome.lost_after_s: 2.0
+    outcome.stopped_speed: 0.25
+
+sim_people:
+  ros__parameters:
+    spawn_per_min: 12.0
+    p_interested: 0.25
+    p_drinker: 0.15
+    respond_prob: 0.2

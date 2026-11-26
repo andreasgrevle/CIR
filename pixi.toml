@@ -1,0 +1,46 @@
+[workspace]
+name = "should-i-say-hello"
+description = "CIR-MAI project: predicting who wants to be greeted (ROS 2 Jazzy, webcam)"
+channels = ["robostack-jazzy", "conda-forge"]
+platforms = ["osx-arm64", "linux-64"]
+
+[dependencies]
+python = "3.12.*"
+ros-jazzy-ros-base = "*"
+ros-jazzy-cv-bridge = "*"
+ros-jazzy-sensor-msgs = "*"
+ros-jazzy-std-msgs = "*"
+ros-jazzy-rosidl-default-generators = "*"
+ros-jazzy-rosidl-default-runtime = "*"
+ros-jazzy-ament-cmake = "*"
+ros-jazzy-rosbag2-storage-mcap = "*"
+colcon-common-extensions = "*"
+cmake = "*"
+ninja = "*"
+make = "*"
+pkg-config = "*"
+compilers = "*"
+setuptools = "<80"
+numpy = "*"
+py-opencv = "*"
+ultralytics = "*"
+torchvision = "*"
+pygame = "*"
+pandas = "*"
+scikit-learn = "*"
+joblib = "*"
+pytest = "*"
+lap = ">=0.5.14,<0.6"
+
+[activation]
+scripts = ["scripts/activate.sh"]
+
+[tasks]
+build = { cmd = "colcon build --symlink-install --cmake-args -DPython3_EXECUTABLE=$CONDA_PREFIX/bin/python -DBUILD_TESTING=OFF", cwd = "ros2_ws" }
+test = "python -m pytest -q ros2_ws/src/greet_bot/test"
+# Extra arguments are appended, e.g. `pixi run launch policy:=baseline note:="hallway, monday"`
+launch = "ros2 launch greet_bot bringup.launch.py"
+sim = "ros2 launch greet_bot bringup.launch.py sim:=true"
+summarize = "python analysis/summarize.py"
+train = "python analysis/train_classifier.py"
+clean = "rm -rf ros2_ws/build ros2_ws/install ros2_ws/log"
