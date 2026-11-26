@@ -1,12 +1,6 @@
 # Should I say hello?
 
-Predicting who wants to be greeted, from a webcam. CIR-MAI project, UPC, autumn 2026.
-Axel Clement, Andreas Grevle, Emre Karaoglu.
-
-A screen face stands next to the hallway water fountain. A webcam tracks passers-by, a model
-scores how likely each one is to want a greeting, and the active policy decides whom to greet.
-Every greeting and every response is logged for the three-phase field study
-(baseline, greet everyone, predictive).
+Predicting who wants to be greeted from a webcam.
 
 ```mermaid
 flowchart LR
@@ -23,7 +17,7 @@ flowchart LR
 ## Quick start
 
 Works on macOS (Apple Silicon) and Linux. ROS 2 Jazzy comes from [RoboStack](https://robostack.github.io)
-through [pixi](https://pixi.sh), so nobody installs ROS system-wide and everyone gets the same versions
+through [pixi](https://pixi.sh), versions
 from `pixi.lock`.
 
 ```bash
@@ -140,16 +134,6 @@ ros2_ws/src/greet_bot
 analysis/                    summarize.py, train_classifier.py
 models/                      trained classifiers (commit these, they contain no personal data)
 ```
-
-## Working together
-
-- `main` must always build and pass `pixi run test`. Work on branches, open a pull request,
-  one reviewer.
-- Logic goes in `core/` with a test. Nodes only translate between topics and `core/`.
-- Changing `FEATURE_NAMES` invalidates trained models: retrain and say so in the PR.
-- Message changes: edit `greet_interfaces/msg`, run `pixi run build`, update every node that
-  uses the message.
-- Add a dependency with `pixi add <package>` and commit the updated `pixi.lock`.
 
 ## Privacy
 
